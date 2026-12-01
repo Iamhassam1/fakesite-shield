@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FakeSite Shield</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="logo">FakeSite Shield</a>
+      <span class="status-text">Online</span>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="scanner-card">
+      <h1>Scan URL</h1>
+      <p>Enter a URL to check risk score and engine findings.</p>
+
+      <form id="scan-form" class="scan-form">
+        <input
+          id="url-input"
+          type="url"
+          placeholder="https://example.com"
+          required
+          autocomplete="off"
+        />
+        <button id="scan-btn" type="submit">Scan URL</button>
+      </form>
+      <div id="error-banner" class="error-banner hidden"></div>
+    </section>
+
+    <section id="result-section" class="results-grid hidden">
+      <div class="card verdict-card">
+        <div class="card-label">VERDICT</div>
+        <div class="verdict-body">
+          <div id="score-ring" class="score-ring" style="--pct: 0%;">
+            <div class="score-inner">
+              <span id="score-value">0</span>
+              <small>/ 100</small>
+            </div>
+          </div>
+          <div class="verdict-meta">
+            <span id="verdict-badge" class="badge safe">Safe</span>
+            <div id="ratio-text" class="ratio-text">0 / 0 engines flagged</div>
+            <div id="scanned-url" class="scanned-url"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card history-card">
+        <div class="history-top">
+          <div class="card-label">RECENT SCANS</div>
+          <button id="refresh-history-btn" type="button" class="ghost-btn">Refresh</button>
+        </div>
+        <div id="history-list" class="history-list">
+          <div class="empty-state">No recent scans yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="engines-section" class="engines-section hidden">
+      <div class="section-title">Engine Breakdown</div>
+      <div id="engines-grid" class="engines-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      12906 - Muhammad Sameer Ghori &amp; 15962 - Muhammad Hassam Ulhaq
+    </div>
+  </footer>
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
